@@ -23,7 +23,7 @@ Status: Not started - 0/34 days
 
 | Day | Topic | Status |
 |---|---|---|
-| 01 | Setup and SELECT Basics | Not started |
+| 01 | Setup and SELECT Basics | Completed |
 | 02 | WHERE Filtering | Not started |
 | 03 | ORDER BY and TOP | Not started |
 | 04 | LIKE, IN, BETWEEN and Paging | Not started |
@@ -58,7 +58,7 @@ Status: Not started - 0/34 days
 | 33 | Capstone - Queries, Views, Procedures and Indexes | Not started |
 | 34 | Capstone - Report and Polish | Not started |
 
-Current Progress: 0 / 34 days completed
+Current Progress: 1 / 34 days completed
 
 ## What You Will Be Able To Do
 
