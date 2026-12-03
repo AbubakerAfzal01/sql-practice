@@ -4,7 +4,7 @@ A 30-day hands-on SQL course plus a 4-day Hospital Database capstone, using Micr
 
 Days 1-30 have a README with definitions, a detailed notes file, a practice file and model solutions. The four-day capstone has runnable starter deliverables. The lessons use HospitalDB.
 
-Status: Not started - 0/34 days
+**Status: Completed - 34/34 days**
 
 ## Course Structure
 
@@ -24,41 +24,41 @@ Status: Not started - 0/34 days
 | Day | Topic | Status |
 |---|---|---|
 | 01 | Setup and SELECT Basics | Completed |
-| 02 | WHERE Filtering | Not started |
-| 03 | ORDER BY and TOP | Not started |
-| 04 | LIKE, IN, BETWEEN and Paging | Not started |
-| 05 | Aggregate Functions | Not started |
-| 06 | GROUP BY | Not started |
-| 07 | HAVING and Order of Execution | Not started |
-| 08 | DISTINCT and Mixed Practice | Not started |
-| 09 | INNER JOIN | Not started |
-| 10 | LEFT JOIN | Not started |
-| 11 | RIGHT JOIN | Not started |
-| 12 | FULL OUTER JOIN | Not started |
-| 13 | SELF JOIN and CROSS JOIN | Not started |
-| 14 | Multi-Table Joins and Set Operators | Not started |
-| 15 | NULL Handling | Not started |
-| 16 | CASE Expressions | Not started |
-| 17 | Essential Functions | Not started |
-| 18 | Data Types and Constraints | Not started |
-| 19 | INSERT, UPDATE and DELETE | Not started |
-| 20 | Integrity Exercises | Not started |
-| 21 | ER Diagrams and First Normal Form | Not started |
-| 22 | Second and Third Normal Form | Not started |
-| 23 | Practical ERD: Extending the Hospital Schema | Not started |
-| 24 | Subqueries | Not started |
-| 25 | Common Table Expressions (CTEs) | Not started |
-| 26 | Window Functions | Not started |
-| 27 | Views and Stored Procedures | Not started |
-| 28 | Transactions and ACID | Not started |
-| 29 | Indexing and Execution Plans | Not started |
-| 30 | Revision and Final Assessment | Not started |
-| 31 | Capstone - Schema Design | Not started |
-| 32 | Capstone - Data Loading | Not started |
-| 33 | Capstone - Queries, Views, Procedures and Indexes | Not started |
-| 34 | Capstone - Report and Polish | Not started |
+| 02 | WHERE Filtering | Completed |
+| 03 | ORDER BY and TOP | Completed |
+| 04 | LIKE, IN, BETWEEN and Paging | Completed |
+| 05 | Aggregate Functions | Completed |
+| 06 | GROUP BY | Completed |
+| 07 | HAVING and Order of Execution | Completed |
+| 08 | DISTINCT and Mixed Practice | Completed |
+| 09 | INNER JOIN | Completed |
+| 10 | LEFT JOIN | Completed |
+| 11 | RIGHT JOIN | Completed |
+| 12 | FULL OUTER JOIN | Completed |
+| 13 | SELF JOIN and CROSS JOIN | Completed |
+| 14 | Multi-Table Joins and Set Operators | Completed |
+| 15 | NULL Handling | Completed |
+| 16 | CASE Expressions | Completed |
+| 17 | Essential Functions | Completed |
+| 18 | Data Types and Constraints | Completed |
+| 19 | INSERT, UPDATE and DELETE | Completed |
+| 20 | Integrity Exercises | Completed |
+| 21 | ER Diagrams and First Normal Form | Completed |
+| 22 | Second and Third Normal Form | Completed |
+| 23 | Practical ERD: Extending the Hospital Schema | Completed |
+| 24 | Subqueries | Completed |
+| 25 | Common Table Expressions (CTEs) | Completed |
+| 26 | Window Functions | Completed |
+| 27 | Views and Stored Procedures | Completed |
+| 28 | Transactions and ACID | Completed |
+| 29 | Indexing and Execution Plans | Completed |
+| 30 | Revision and Final Assessment | Completed |
+| 31 | Capstone - Schema Design | Completed |
+| 32 | Capstone - Data Loading | Completed |
+| 33 | Capstone - Queries, Views, Procedures and Indexes | Completed |
+| 34 | Capstone - Report and Polish | Completed |
 
-Current Progress: 1 / 34 days completed
+**Current Progress: 34 / 34 days completed**
 
 ## What You Will Be Able To Do
 
