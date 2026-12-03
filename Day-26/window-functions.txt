@@ -1,0 +1,61 @@
+DAY 26 - WINDOW FUNCTIONS
+
+1. Key definitions:
+   - Window function: A function that performs a calculation across a set of rows related to the current row without collapsing them into one row.
+   - OVER clause: Defines the window (set of rows) for a window function.
+   - PARTITION BY: Splits the rows into independent groups for the window; like GROUP BY but without removing rows.
+   - ROW_NUMBER: Gives each row a unique number inside its partition.
+   - RANK / DENSE_RANK: Rank with ties. RANK leaves gaps after ties (1,1,3); DENSE_RANK does not (1,1,2).
+   - LAG / LEAD: Access the value of the previous / next row.
+   - Running total: A cumulative sum calculated row by row.
+
+2. The idea:
+GROUP BY collapses rows. A window function keeps every row and adds a calculated column next to it.
+
+3. Ranking:
+    SELECT FullName, DepartmentID, Salary,
+           ROW_NUMBER() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS rn,
+           RANK()       OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS rnk,
+           DENSE_RANK() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS drnk
+    FROM Doctors;
+
+4. Top N per group:
+Window functions cannot be used in WHERE, so wrap them in a CTE:
+    WITH r AS (SELECT FullName, DepartmentID, Salary, ROW_NUMBER() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS rn FROM Doctors)
+    SELECT * FROM r WHERE rn <= 2;
+
+5. Running total:
+    SELECT AppointmentDate, Fee,
+           SUM(Fee) OVER (ORDER BY AppointmentDate, AppointmentID ROWS UNBOUNDED PRECEDING) AS RunningTotal
+    FROM Appointments;
+For row-by-row running totals, specify a ROWS frame. The default ordered frame is RANGE, which includes peer rows with equal ordering values; it is not inherently slower.
+
+Ranking ties can be demonstrated without changing HospitalDB data:
+    SELECT Name, Score,
+           ROW_NUMBER() OVER (ORDER BY Score DESC) AS RowNo,
+           RANK() OVER (ORDER BY Score DESC) AS RankWithGaps,
+           DENSE_RANK() OVER (ORDER BY Score DESC) AS DenseRank
+    FROM (VALUES ('A',100),('B',100),('C',90)) AS Scores(Name, Score);
+For the tied scores, RANK is 1, 1, 3 and DENSE_RANK is 1, 1, 2. ROW_NUMBER assigns a different order to the tied rows; add a tie-breaker to make that order deterministic.
+
+6. LAG and LEAD:
+    SELECT PatientID, AppointmentDate,
+           LAG(AppointmentDate)  OVER (PARTITION BY PatientID ORDER BY AppointmentDate) AS PreviousVisit,
+           LEAD(AppointmentDate) OVER (PARTITION BY PatientID ORDER BY AppointmentDate) AS NextVisit
+    FROM Appointments;
+
+7. NTILE and aggregates over windows:
+    NTILE(4) OVER (ORDER BY Salary)              -- quartiles
+    AVG(Salary) OVER (PARTITION BY DepartmentID) -- department average next to each doctor
+
+8. Common mistakes:
+   - Using a window function in WHERE.
+   - Forgetting ORDER BY inside OVER for ranking.
+   - Using RANK when you wanted unique numbers (use ROW_NUMBER).
+
+9. Interview questions to prepare:
+   - Difference between ROW_NUMBER, RANK and DENSE_RANK?
+   - Difference between GROUP BY and PARTITION BY?
+   - How do you get the second highest salary?
+
+END OF DAY 26 NOTES

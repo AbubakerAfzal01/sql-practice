@@ -1,0 +1,20 @@
+DAY 32 - CAPSTONE - DATA LOADING
+
+1. Goals:
+   - Insert realistic data: 30+ patients, 10+ doctors, 100+ appointments, bills and prescriptions
+   - Check that there are no orphan rows
+   - Prepare data that exercises NULLs, ties, and empty groups
+
+2. Deliverables:
+   - data.sql that runs after schema.sql
+   - A check script that counts rows in every table
+
+3. Hints:
+   - Generate many rows with INSERT ... SELECT and a numbers CTE.
+   - Use dates across several months so monthly reports are meaningful.
+   - Leave some patients without appointments and some departments without doctors on purpose.
+
+4. My notes and problems faced:
+
+
+END OF DAY 32 NOTES

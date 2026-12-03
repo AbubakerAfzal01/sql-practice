@@ -1,0 +1,41 @@
+DAY 09 - INNER JOIN
+
+1. Key definitions:
+   - JOIN: Combines rows from two or more tables based on a related column.
+   - INNER JOIN: Returns only the rows that have a match in both tables.
+   - ON clause: The condition that defines how rows of the two tables match, usually PK = FK.
+   - Table alias: A short name given to a table in the query (d, p, a) to make it shorter and to avoid ambiguity.
+   - Ambiguous column: A column name that exists in more than one joined table; it must be prefixed with the table alias.
+   - Normalization link: Data is split into tables to avoid repetition, and joins are used to put it together again.
+
+2. Why we need joins:
+Appointments stores only PatientID and DoctorID. To see names, we join Appointments with Patients and Doctors.
+
+3. INNER JOIN:
+    SELECT d.FullName AS Doctor, dep.DepartmentName
+    FROM Doctors d
+    INNER JOIN Departments dep ON d.DepartmentID = dep.DepartmentID;
+A doctor whose department does not exist, or a department with no doctors, will not appear.
+
+4. Aliases:
+Always alias tables and prefix columns (d.FullName). It makes the query readable and prevents the error 'Ambiguous column name'.
+
+5. Three tables:
+    SELECT a.AppointmentID, p.FullName AS Patient, d.FullName AS Doctor, a.AppointmentDate
+    FROM Appointments a
+    JOIN Patients p ON a.PatientID = p.PatientID
+    JOIN Doctors d  ON a.DoctorID  = d.DoctorID;
+
+6. Method:
+Build joins step by step: start with one table, run it, add the next JOIN, run again. Then add WHERE, GROUP BY and ORDER BY at the end.
+
+7. Common mistakes:
+   - Forgetting the ON condition, which creates a huge wrong result.
+   - Joining on the wrong columns (for example PatientID = DoctorID).
+   - Not prefixing columns that exist in both tables.
+
+8. Interview questions to prepare:
+   - What is an INNER JOIN?
+   - What happens if you forget the join condition?
+
+END OF DAY 09 NOTES

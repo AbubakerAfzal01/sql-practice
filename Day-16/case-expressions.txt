@@ -1,0 +1,55 @@
+DAY 16 - CASE EXPRESSIONS
+
+1. Key definitions:
+   - CASE expression: Returns a value based on conditions, like if/else.
+   - Searched CASE: CASE WHEN condition THEN value ... ELSE value END. Each WHEN has its own condition.
+   - Simple CASE: CASE column WHEN value THEN result ... END. Compares one column with fixed values.
+   - Conditional aggregation: Using CASE inside SUM or COUNT to count or add only rows that meet a condition.
+   - Derived column: A new column calculated in the query that is not stored in the table.
+
+2. Searched CASE:
+    SELECT AppointmentID, Fee,
+           CASE WHEN Fee >= 3000 THEN 'High'
+                WHEN Fee >= 2000 THEN 'Medium'
+                ELSE 'Low' END AS FeeBand
+    FROM Appointments;
+Conditions are checked top to bottom; the first true one wins. Without ELSE, unmatched rows get NULL.
+
+3. Simple CASE:
+    SELECT FullName, CASE Gender WHEN 'M' THEN 'Male' WHEN 'F' THEN 'Female' END AS GenderName FROM Patients;
+
+4. CASE with GROUP BY:
+Repeat the expression in GROUP BY (an alias cannot be used there):
+    DECLARE @ReferenceDate DATE = '2026-12-31';
+    SELECT CASE
+               WHEN DATEDIFF(YEAR, DOB, @ReferenceDate)
+                    - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, DOB, @ReferenceDate), DOB) > @ReferenceDate THEN 1 ELSE 0 END < 18
+               THEN 'Child' ELSE 'Adult'
+           END AS AgeGroup, COUNT(*) AS Total
+    FROM Patients
+    GROUP BY CASE
+                 WHEN DATEDIFF(YEAR, DOB, @ReferenceDate)
+                      - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, DOB, @ReferenceDate), DOB) > @ReferenceDate THEN 1 ELSE 0 END < 18
+                 THEN 'Child' ELSE 'Adult'
+             END;
+
+5. Conditional aggregation:
+    SELECT DoctorID,
+           SUM(CASE WHEN Status = 'Completed' THEN 1 ELSE 0 END) AS Completed,
+           SUM(CASE WHEN Status = 'Cancelled' THEN 1 ELSE 0 END) AS Cancelled
+    FROM Appointments GROUP BY DoctorID;
+
+6. Note on age:
+DATEDIFF(YEAR, DOB, @ReferenceDate) counts calendar-year boundaries, so it can be off by one.
+For deterministic course examples, use the fixed reference date and exact-birthday formula shown in Day 17.
+
+7. Common mistakes:
+   - Forgetting END.
+   - Ordering WHEN conditions wrongly (a broad condition first hides the narrow one).
+   - Mixing data types in THEN values (text and numbers).
+
+8. Interview questions to prepare:
+   - What is the difference between simple and searched CASE?
+   - How do you count rows per status in one row using CASE?
+
+END OF DAY 16 NOTES

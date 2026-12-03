@@ -1,0 +1,43 @@
+DAY 21 - ER DIAGRAMS AND FIRST NORMAL FORM
+
+1. Key definitions:
+   - Entity: A real-world thing about which data is stored; it becomes a table (Patient, Doctor).
+   - Attribute: A property of an entity; it becomes a column.
+   - Relationship: An association between entities, for example a Doctor treats a Patient.
+   - Cardinality: How many instances of one entity relate to another: 1:1, 1:N, M:N.
+   - ER Diagram (ERD): A diagram showing entities, their attributes and their relationships.
+   - Junction (bridge) table: A table with two foreign keys that implements a many-to-many relationship.
+   - Normalization: Organizing tables to reduce redundancy and avoid update, insert and delete anomalies.
+   - 1NF (First Normal Form): Each row-column intersection holds one value from the column's domain; do not store repeating groups. Use a key to identify rows.
+   - Anomaly: A problem caused by redundancy: changing data in one place but not in another.
+
+2. Entities, attributes, relationships:
+In the hospital: entities Patient, Doctor, Department, Appointment. Attributes of Patient: PatientID, FullName, DOB. Relationship: a Doctor has many Appointments; a Patient has many Appointments.
+
+3. Cardinality:
+1:1 - one person has one passport (rare; same table or FK with UNIQUE).
+1:N - one department has many doctors (FK on Doctors).
+M:N - a doctor treats many patients and a patient sees many doctors; this is resolved by the Appointments table, which acts as a junction table with extra attributes (date, fee).
+
+4. Drawing an ERD:
+Tools: draw.io, dbdiagram.io, or SSMS Database Diagrams. Boxes are tables (PK underlined), lines are relationships, and a crow's foot marks the 'many' side.
+
+5. Why design matters:
+Bad design: Visits(VisitID, PatientName, PatientPhones, Medicines) with phones like '0300-1,0301-2' and medicines like 'Panadol, Brufen'. You cannot search, count or update such a cell safely.
+
+6. First Normal Form:
+Rules: each cell holds one value and there are no repeating groups/columns (Phone1, Phone2, Phone3). A key identifies rows; duplicate rows are a separate key/integrity issue.
+Fix: move the repeating values into their own table.
+    PatientPhones(PatientPhoneID PK, PatientID FK, Phone)
+
+7. Common mistakes:
+   - Storing lists in one column.
+   - Creating columns like Phone1, Phone2, Phone3.
+   - Putting the foreign key on the wrong side of a 1:N relationship.
+
+8. Interview questions to prepare:
+   - What is normalization and why do we do it?
+   - What is 1NF?
+   - How do you implement a many-to-many relationship?
+
+END OF DAY 21 NOTES

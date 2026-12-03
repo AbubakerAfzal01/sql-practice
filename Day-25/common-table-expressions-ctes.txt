@@ -1,0 +1,50 @@
+DAY 25 - COMMON TABLE EXPRESSIONS (CTES)
+
+1. Key definitions:
+   - CTE (Common Table Expression): A named temporary result set defined with WITH that exists only for the next statement.
+   - Anchor member: The starting query of a recursive CTE.
+   - Recursive member: The part of a recursive CTE that refers to the CTE itself to get the next level.
+   - Hierarchy: Rows arranged in levels, such as a supervisor chain.
+   - MAXRECURSION: A query hint that limits how many times a recursive CTE can repeat (default 100).
+
+2. Basic CTE:
+    WITH DocCount AS (
+        SELECT DoctorID, COUNT(*) AS Cnt FROM Appointments GROUP BY DoctorID
+    )
+    SELECT d.FullName, c.Cnt FROM DocCount c JOIN Doctors d ON d.DoctorID = c.DoctorID;
+A CTE makes long queries readable, like naming a step. If a statement comes before WITH, end it with a semicolon.
+
+3. Chaining CTEs:
+    WITH Monthly AS (
+        SELECT YEAR(AppointmentDate) AS Yr, MONTH(AppointmentDate) AS Mn, SUM(Fee) AS Revenue
+        FROM Appointments WHERE Status = 'Completed'
+        GROUP BY YEAR(AppointmentDate), MONTH(AppointmentDate)
+    ), Above AS (
+        SELECT * FROM Monthly WHERE Revenue > (SELECT AVG(Revenue) FROM Monthly)
+    )
+    SELECT * FROM Above;
+
+4. Recursive CTE:
+SQL Server does not use the word RECURSIVE.
+    WITH Chain AS (
+        SELECT DoctorID, FullName, SupervisorID, 0 AS Lvl FROM Doctors WHERE SupervisorID IS NULL
+        UNION ALL
+        SELECT d.DoctorID, d.FullName, d.SupervisorID, c.Lvl + 1
+        FROM Doctors d JOIN Chain c ON d.SupervisorID = c.DoctorID
+    )
+    SELECT * FROM Chain ORDER BY Lvl;
+
+5. CTE vs subquery vs temp table:
+CTE: readable, lives for one statement, not stored. Subquery: fine for simple cases. Temp table (#t): stored in tempdb, can be indexed and reused many times. A CTE is not materialized by default; it is just a named query.
+
+6. Common mistakes:
+   - Using a CTE more than one statement later (it only lives for the next statement).
+   - Forgetting the semicolon before WITH.
+   - A recursive CTE without a stopping condition.
+
+7. Interview questions to prepare:
+   - What is a CTE and when would you use it?
+   - What is a recursive CTE?
+   - CTE vs temp table?
+
+END OF DAY 25 NOTES

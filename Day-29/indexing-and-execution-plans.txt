@@ -1,0 +1,69 @@
+DAY 29 - INDEXING AND EXECUTION PLANS
+
+1. Key definitions:
+   - Index: A sorted structure (usually a B-tree) that lets SQL Server find rows without reading the whole table.
+   - Clustered index: Its leaf level contains table rows in clustered-key order; query output still needs ORDER BY for guaranteed order. A table can have one; a primary key is clustered by default unless configured otherwise.
+   - Non-clustered index: A separate structure with pointers to the rows; a table can have many.
+   - Composite index: An index on two or more columns.
+   - Covering index: An index that contains every column a query needs (using INCLUDE), so no table lookup is needed.
+   - Index Seek / Index Scan / Table Scan: A seek navigates to qualifying keys; a scan reads many or all entries. Neither is automatically better; selectivity and table size matter.
+   - Execution plan: A map showing how SQL Server runs a query: which indexes, which joins, and how costly each step is.
+   - Sargable: A condition written so an index can be used, e.g. col = 5 or col >= '2026-01-01'. Wrapping the column in a function usually makes it non-sargable.
+   - Logical reads: The number of data pages read; shown by SET STATISTICS IO ON and useful alongside CPU, elapsed time, and the execution plan.
+
+2. The book analogy:
+An index is like the index at the back of a book: you jump to the page instead of reading every page.
+
+3. Clustered vs non-clustered:
+Clustered: the leaf level is the table data organized by the clustered key (the phone book analogy). Non-clustered: a separate lookup structure pointing to rows. Extra indexes require storage and maintenance on writes, so do not index every column.
+
+4. Create a big test table:
+The sample data is tiny, so create a larger table to see real differences:
+    DROP TABLE IF EXISTS BigAppointments;
+    CREATE TABLE BigAppointments (ID INT IDENTITY PRIMARY KEY, PatientID INT, DoctorID INT, AppointmentDate DATE, Fee DECIMAL(8,2));
+    ;WITH Numbers(n) AS
+    (
+        SELECT 1
+        UNION ALL
+        SELECT n + 1 FROM Numbers WHERE n < 100000
+    )
+    INSERT INTO BigAppointments (PatientID, DoctorID, AppointmentDate, Fee)
+    SELECT (n % 20) + 1,
+           (n % 10) + 1,
+           DATEADD(DAY, n % 365, '2026-01-01'),
+           1000 + (n % 3001)
+    FROM Numbers
+    OPTION (MAXRECURSION 0);
+
+5. Measure before and after:
+    SET STATISTICS IO ON;
+    SELECT * FROM BigAppointments WHERE AppointmentDate = '2026-06-15';   -- likely scan before the nonclustered index; confirm in your actual plan
+    CREATE NONCLUSTERED INDEX IX_Big_Date ON BigAppointments(AppointmentDate) INCLUDE (Fee);
+    SELECT AppointmentDate, Fee FROM BigAppointments WHERE AppointmentDate = '2026-06-15';   -- covered by the index; confirm the chosen plan
+Press Ctrl+M first and compare the actual plans and logical reads. The optimizer's choice depends on statistics and environment.
+
+6. Composite index:
+The order of columns matters: put the equality column first.
+    CREATE NONCLUSTERED INDEX IX_Big_Patient_Date ON BigAppointments(PatientID, AppointmentDate);
+It helps WHERE PatientID = 5 AND AppointmentDate > ..., and WHERE PatientID = 5, but not WHERE AppointmentDate = ... alone.
+
+7. Sargable queries:
+Bad:  WHERE YEAR(AppointmentDate) = 2026   (function on the column)
+Good: WHERE AppointmentDate >= '2026-01-01' AND AppointmentDate < '2027-01-01'
+Bad:  WHERE FullName LIKE '%khan'  (leading wildcard)
+Good: WHERE FullName LIKE 'khan%'
+
+8. When not to index:
+Small tables, columns with very few distinct values (Gender), and tables with heavy writes. Check existing indexes with: EXEC sp_helpindex 'Appointments';
+
+9. Common mistakes:
+   - Indexing every column.
+   - Wrapping indexed columns in functions in WHERE.
+   - Judging performance on tiny tables.
+
+10. Interview questions to prepare:
+   - Clustered vs non-clustered index?
+   - What is a covering index?
+   - How do you find why a query is slow?
+
+END OF DAY 29 NOTES

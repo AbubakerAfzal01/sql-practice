@@ -1,0 +1,36 @@
+DAY 08 - DISTINCT AND MIXED PRACTICE
+
+1. Key definitions:
+   - DISTINCT: Removes duplicate rows from the result.
+   - Duplicate row: A row whose selected column values are identical to another row in the result.
+   - Unique count: The number of different values in a column, obtained with COUNT(DISTINCT column).
+
+2. DISTINCT:
+    SELECT DISTINCT City FROM Patients;
+With two columns, DISTINCT removes duplicate pairs, not duplicate values in each column.
+    SELECT DISTINCT City, Gender FROM Patients;
+
+3. COUNT(DISTINCT):
+How many different patients visited? An appointment table has repeats, so:
+    SELECT COUNT(DISTINCT PatientID) AS UniquePatientsSeen FROM Appointments;
+
+4. Putting it all together:
+    SELECT TOP (3) City, COUNT(*) AS Patients
+    FROM Patients
+    WHERE DOB > '1980-01-01'
+    GROUP BY City
+    HAVING COUNT(*) >= 2
+    ORDER BY Patients DESC;
+
+5. Revision checklist:
+Can you explain: SELECT, WHERE, ORDER BY, TOP, LIKE/IN/BETWEEN, aggregates, GROUP BY, HAVING, DISTINCT? If any is unclear, redo that day's practice before starting joins.
+
+6. Common mistakes:
+   - Using DISTINCT to hide a wrong query instead of fixing it.
+   - Expecting DISTINCT City, Gender to return unique cities only.
+
+7. Interview questions to prepare:
+   - Difference between DISTINCT and GROUP BY?
+   - How do you count unique values?
+
+END OF DAY 08 NOTES

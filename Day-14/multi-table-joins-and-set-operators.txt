@@ -1,0 +1,48 @@
+DAY 14 - MULTI-TABLE JOINS AND SET OPERATORS
+
+1. Key definitions:
+   - Multi-table join: A query joining three or more tables by chaining JOIN clauses.
+   - UNION: Combines the results of two queries and removes duplicates.
+   - UNION ALL: Combines the results of two queries and keeps duplicates; it avoids duplicate elimination, but actual performance depends on the query and data.
+   - INTERSECT: Returns only the rows that appear in both result sets.
+   - EXCEPT: Returns rows from the first result that do not appear in the second.
+   - Set operator rule: Both queries must return the same number of columns with compatible data types.
+
+2. Four-table join:
+    SELECT p.FullName AS Patient, d.FullName AS Doctor, dep.DepartmentName, a.AppointmentDate
+    FROM Appointments a
+    JOIN Patients p      ON a.PatientID = p.PatientID
+    JOIN Doctors d       ON a.DoctorID = d.DoctorID
+    JOIN Departments dep ON d.DepartmentID = dep.DepartmentID;
+
+3. Joins plus aggregates:
+    SELECT dep.DepartmentName, COUNT(*) AS CompletedAppointments
+    FROM Appointments a
+    JOIN Doctors d ON a.DoctorID = d.DoctorID
+    JOIN Departments dep ON d.DepartmentID = dep.DepartmentID
+    WHERE a.Status = 'Completed'
+    GROUP BY dep.DepartmentName;
+
+4. UNION and UNION ALL:
+    SELECT FullName, 'Doctor' AS Role FROM Doctors
+    UNION ALL
+    SELECT FullName, 'Patient' FROM Patients;
+The column names come from the first query. UNION removes duplicates, which can require extra work; compare plans and data before making performance claims.
+
+5. INTERSECT and EXCEPT:
+    SELECT PatientID FROM Appointments INTERSECT SELECT PatientID FROM Billing;   -- patients with both
+    SELECT PatientID FROM Patients EXCEPT SELECT PatientID FROM Appointments;     -- patients without appointments
+
+6. Sorting:
+ORDER BY is written once, at the very end of the last query.
+
+7. Common mistakes:
+   - Different number of columns in the two queries.
+   - Using UNION when UNION ALL is enough (extra cost and hidden duplicate removal).
+   - Putting ORDER BY inside the first query.
+
+8. Interview questions to prepare:
+   - Difference between UNION and UNION ALL?
+   - Difference between JOIN and UNION?
+
+END OF DAY 14 NOTES

@@ -1,0 +1,39 @@
+DAY 15 - NULL HANDLING
+
+1. Key definitions:
+   - NULL: A marker for missing or unknown data. It is not zero and not an empty string.
+   - Three-valued logic: SQL conditions can be TRUE, FALSE or UNKNOWN. Any comparison with NULL gives UNKNOWN.
+   - IS NULL / IS NOT NULL: The only correct way to test for NULL.
+   - ISNULL(a, b): SQL Server function that returns b when a is NULL.
+   - COALESCE(a, b, c, ...): ANSI standard function that returns the first non-NULL value in the list.
+   - NULLIF(a, b): Returns NULL if a equals b, otherwise returns a. Often used to avoid division by zero.
+
+2. What NULL means:
+NULL = 'I do not know'. NULL = NULL is not true, NULL <> 5 is not true, and NULL + 10 is NULL.
+
+3. Testing:
+    SELECT * FROM Patients WHERE Phone IS NULL;
+    SELECT * FROM Patients WHERE Phone IS NOT NULL;
+
+4. Replacing NULL:
+    SELECT FullName, ISNULL(Phone, 'No phone') AS Phone FROM Patients;
+    SELECT FullName, COALESCE(Phone, 'N/A') FROM Patients;
+ISNULL is SQL Server only and takes exactly two arguments; COALESCE is standard and takes many.
+
+5. NULLIF:
+    SELECT 10 / NULLIF(0, 0) AS Result;   -- returns NULL instead of a divide-by-zero error
+
+6. NULL in other places:
+Aggregates ignore NULL (except COUNT(*)). In ORDER BY, NULL sorts first in ascending order in SQL Server. In joins, NULL never matches NULL. NOT IN (subquery) returns nothing if the subquery contains NULL - a very common trap.
+
+7. Common mistakes:
+   - Writing = NULL or <> NULL.
+   - Using NOT IN with a list that contains NULL.
+   - Replacing NULL with 0 when 'unknown' and 'zero' mean different things.
+
+8. Interview questions to prepare:
+   - Why does WHERE col = NULL return no rows?
+   - Difference between ISNULL and COALESCE?
+   - Does COUNT(*) count NULLs?
+
+END OF DAY 15 NOTES

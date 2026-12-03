@@ -1,0 +1,34 @@
+DAY 07 - HAVING AND ORDER OF EXECUTION
+
+1. Key definitions:
+   - HAVING: Filters groups after GROUP BY, usually using an aggregate function.
+   - WHERE vs HAVING: WHERE filters individual rows before grouping; HAVING filters whole groups after grouping.
+   - Logical query processing: The order in which clauses are evaluated: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, TOP.
+
+2. Why HAVING exists:
+WHERE cannot use aggregates because it runs before the groups exist. To keep only groups that satisfy an aggregate condition, use HAVING.
+    SELECT DoctorID, COUNT(*) AS Cnt FROM Appointments GROUP BY DoctorID HAVING COUNT(*) > 3;
+
+3. WHERE and HAVING together:
+    SELECT City, COUNT(*) AS Cnt FROM Patients
+    WHERE Gender = 'F'            -- row filter, runs first
+    GROUP BY City
+    HAVING COUNT(*) >= 2;         -- group filter, runs after grouping
+
+4. Order of execution:
+1 FROM / JOIN   2 WHERE   3 GROUP BY   4 HAVING   5 SELECT   6 DISTINCT   7 ORDER BY   8 TOP/OFFSET
+This is why an alias created in SELECT can be used in ORDER BY but not in WHERE or HAVING.
+
+5. Performance tip:
+If a condition does not need an aggregate, put it in WHERE, not HAVING. This reduces the rows entering grouping; the optimizer chooses the physical plan.
+
+6. Common mistakes:
+   - Using an aggregate in WHERE.
+   - Putting a simple row condition in HAVING instead of WHERE.
+   - Using an alias inside HAVING.
+
+7. Interview questions to prepare:
+   - Difference between WHERE and HAVING?
+   - What is the logical order of SQL query execution?
+
+END OF DAY 07 NOTES

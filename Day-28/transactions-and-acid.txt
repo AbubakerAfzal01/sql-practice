@@ -1,0 +1,76 @@
+DAY 28 - TRANSACTIONS AND ACID
+
+1. Key definitions:
+   - Transaction: A group of SQL statements that succeed or fail as one unit.
+   - Atomicity: All statements in the transaction happen, or none of them do.
+   - Consistency: A transaction moves the database from one valid state to another valid state.
+   - Isolation: Concurrent transactions do not interfere with each other in unexpected ways.
+   - Durability: Once committed, the changes survive crashes and restarts.
+   - COMMIT / ROLLBACK: COMMIT saves the changes permanently; ROLLBACK undoes them.
+   - Isolation level: The setting that controls how much one transaction can see of another's uncommitted work.
+   - Dirty read: Reading data that another transaction has changed but not yet committed.
+   - Non-repeatable read: Reading the same row twice in a transaction and getting different values.
+   - Phantom read: A repeated query returns new rows that were inserted by another transaction.
+   - Blocking: One session waits because another holds a lock on the same data.
+   - Deadlock: Two sessions each wait for a lock held by the other; SQL Server kills one (the victim).
+
+2. The bank example:
+Transfer 500 from account A to B: UPDATE A -500, UPDATE B +500. If the server fails after the first update, money disappears. A transaction guarantees both happen or neither.
+
+3. ACID:
+Atomicity, Consistency, Isolation, Durability - the four guarantees of a reliable transaction.
+
+4. Basic usage:
+    BEGIN TRAN;
+    UPDATE Billing SET IsPaid = 1 WHERE BillID = 1;
+    SELECT @@TRANCOUNT AS OpenTransactions;   -- 1
+    COMMIT;      -- or ROLLBACK;
+SQL Server runs each single statement as its own auto-committed transaction by default.
+
+5. TRY...CATCH:
+    BEGIN TRY
+        BEGIN TRAN;
+        UPDATE Billing SET IsPaid = 1 WHERE BillID = 1;
+        INSERT INTO Billing (PatientID, Amount, BillDate) VALUES (999, 500, '2026-12-31'); -- fails (FK)
+        COMMIT;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK;
+        SELECT ERROR_NUMBER() AS ErrNo, ERROR_MESSAGE() AS Msg;
+    END CATCH;
+
+6. Savepoints:
+    BEGIN TRAN;
+    INSERT ...;
+    SAVE TRANSACTION AfterFirst;
+    INSERT ...;
+    ROLLBACK TRANSACTION AfterFirst;   -- undo only the second insert
+    COMMIT;
+
+7. Isolation levels:
+READ UNCOMMITTED: allows dirty reads (same as NOLOCK).
+READ COMMITTED: default; no dirty reads.
+REPEATABLE READ: also prevents non-repeatable reads.
+SERIALIZABLE: also prevents phantom reads; most locking.
+SNAPSHOT: readers use row versions and generally avoid blocking writers; the database must have ALLOW_SNAPSHOT_ISOLATION enabled, and update conflicts are possible.
+
+8. Blocking demo:
+Open two query windows.
+Window 1: BEGIN TRAN; UPDATE Doctors SET Salary = Salary WHERE DoctorID = 1;   (do not commit)
+Window 2: SELECT * FROM Doctors WHERE DoctorID = 1;   -- waits (blocked)
+Window 1: COMMIT;   -- Window 2 finishes.
+
+9. Deadlock:
+Window 1 locks row A then wants row B; Window 2 locks row B then wants row A. SQL Server chooses a victim and returns error 1205. Prevent it by always accessing tables in the same order and keeping transactions short.
+
+10. Common mistakes:
+   - Leaving a transaction open (blocks everyone else).
+   - Not checking @@TRANCOUNT before ROLLBACK in CATCH.
+   - Using NOLOCK everywhere and reading dirty data.
+
+11. Interview questions to prepare:
+   - Explain ACID.
+   - What is a deadlock and how do you avoid it?
+   - Name the isolation levels and the problems they prevent.
+
+END OF DAY 28 NOTES

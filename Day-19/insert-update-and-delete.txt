@@ -1,0 +1,54 @@
+DAY 19 - INSERT, UPDATE AND DELETE
+
+1. Key definitions:
+   - DML: Data Manipulation Language: INSERT, UPDATE, DELETE.
+   - INSERT: Adds new rows to a table.
+   - UPDATE: Changes values in existing rows.
+   - DELETE: Removes rows; can use WHERE and can be rolled back.
+   - TRUNCATE TABLE: Removes all rows quickly and resets identity; no WHERE; cannot be used on a table referenced by a foreign key.
+   - DROP TABLE: Removes the whole table (structure and data).
+   - SELECT INTO: Creates a new table from the result of a query.
+   - Rows affected: The number of rows changed, shown in the Messages tab of SSMS.
+
+2. INSERT:
+    INSERT INTO Departments (DepartmentName) VALUES ('Dermatology');
+    INSERT INTO Patients (FullName, Gender, DOB, City, Phone)
+    VALUES ('Test One','M','2000-01-01','Lahore',NULL), ('Test Two','F','1999-05-05','Multan','0300-0000000');
+Identity columns are not listed; SQL Server generates them.
+
+3. UPDATE:
+    UPDATE Doctors SET Salary = Salary * 1.10 WHERE DepartmentID = 1;
+Without WHERE every row is updated.
+
+4. DELETE:
+    DELETE FROM Appointments WHERE Status = 'Cancelled' AND AppointmentDate < '2026-09-15';
+Without WHERE every row is deleted. A foreign key may block deleting a parent row that has children.
+
+5. Safe-practice habit:
+1. Write a SELECT with the same WHERE and check the rows.
+2. Run the change inside a transaction:
+    BEGIN TRAN;
+    UPDATE Doctors SET Salary = Salary * 1.10 WHERE DepartmentID = 1;
+    SELECT * FROM Doctors WHERE DepartmentID = 1;
+    ROLLBACK;   -- use COMMIT only when the result is correct
+
+6. DELETE vs TRUNCATE vs DROP:
+DELETE: removes selected rows, logged row by row, can be rolled back, identity not reset.
+TRUNCATE: removes all rows, very fast, resets identity, no WHERE.
+DROP: removes the table itself.
+
+7. Copying data:
+    SELECT * INTO Patients_Backup FROM Patients;                 -- creates and fills a new table
+    INSERT INTO Patients_Backup (PatientID, FullName, Gender, DOB, City, Phone)
+    SELECT PatientID, FullName, Gender, DOB, City, Phone FROM Patients WHERE City = 'Lahore';
+
+8. Common mistakes:
+   - Running UPDATE or DELETE without WHERE.
+   - Listing the wrong number of values compared with the columns.
+   - Trying to insert into an IDENTITY column without IDENTITY_INSERT.
+
+9. Interview questions to prepare:
+   - Difference between DELETE, TRUNCATE and DROP?
+   - How do you protect yourself from a wrong UPDATE?
+
+END OF DAY 19 NOTES

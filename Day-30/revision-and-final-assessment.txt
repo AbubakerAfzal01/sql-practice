@@ -1,0 +1,34 @@
+DAY 30 - REVISION AND FINAL ASSESSMENT
+
+1. Key definitions:
+   - Revision: Re-practicing topics until you can write queries without looking at notes.
+   - Assessment: A timed test of what you have learned, scored out of 15.
+   - Weak area: A topic where you lost marks; redo that day's practice.
+
+2. Revision map:
+Days 1-8: SELECT, WHERE, ORDER BY, TOP, LIKE/IN/BETWEEN, aggregates, GROUP BY, HAVING, DISTINCT.
+Days 9-14: all joins and set operators.
+Days 15-17: NULL, CASE, functions.
+Days 18-20: types, constraints, DML, integrity.
+Days 21-23: design, normalization, ERD.
+Days 24-26: subqueries, CTEs, window functions.
+Days 27-29: views, procedures, transactions, indexes.
+
+3. How to take the assessment:
+Set a timer for 90 minutes. Use HospitalDB and the Resources/SQL_Server_Cheatsheet.md only. Write each answer in a query file. Compare with solutions.sql afterwards.
+
+4. Scoring:
+1 point per question. 12 or more: ready for the capstone. 9-11: revise weak days for one day. Below 9: redo the weakest block before starting Day 31.
+
+5. Interview preparation:
+Read Resources/Interview_Questions.md and answer each question out loud in your own words. Practice the 'second highest salary', 'duplicates' and 'employees without ...' patterns.
+
+6. Common mistakes:
+   - Looking at the solutions before trying.
+   - Skipping revision because the earlier days felt easy.
+
+7. Interview questions to prepare:
+   - Walk me through the logical order of a SELECT query.
+   - How would you find duplicate rows?
+
+END OF DAY 30 NOTES

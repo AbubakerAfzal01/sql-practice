@@ -1,0 +1,45 @@
+DAY 22 - SECOND AND THIRD NORMAL FORM
+
+1. Key definitions:
+   - Functional dependency: Column B depends on column A (A -> B) if each value of A determines exactly one value of B. Example: DoctorID -> DoctorName.
+   - Composite key: A primary key made of two or more columns.
+   - Partial dependency: A non-key column that depends on only part of a composite key.
+   - Transitive dependency: A non-key column that depends on another non-key column (A -> B and B -> C, so A -> C through B).
+   - 2NF: The table is in 1NF and has no partial dependencies.
+   - 3NF: The table is in 2NF and has no transitive dependencies. Every non-key column depends on 'the key, the whole key and nothing but the key'.
+   - BCNF: Boyce-Codd Normal Form: a stricter 3NF where every determinant must be a candidate key. (Optional bonus topic.)
+   - Denormalization: Deliberately adding redundancy to speeds up reads, typically in reporting databases.
+
+2. Functional dependencies:
+If you know DoctorID you know FullName, Specialization and DepartmentID. If you know DepartmentID you know DepartmentName. So DoctorID -> DepartmentID -> DepartmentName is a chain.
+
+3. 2NF example:
+Table OrderItems(OrderID, ProductID, Quantity, ProductName) with key (OrderID, ProductID).
+ProductName depends only on ProductID (part of the key) - partial dependency.
+Fix: Products(ProductID, ProductName) and OrderItems(OrderID, ProductID, Quantity).
+
+4. 3NF example:
+Table Appointments(AppointmentID, DoctorID, DoctorName, DepartmentName).
+DoctorName depends on DoctorID, not on AppointmentID - transitive dependency.
+Fix: keep only DoctorID in Appointments; DoctorName lives in Doctors; DepartmentName lives in Departments.
+
+5. Normalizing a flat sheet:
+Flat: HospitalVisits(VisitID, PatientName, PatientCity, DoctorName, DoctorSpecialization, DepartmentName, Medicine, VisitDate).
+Steps: 1NF -> one medicine per row or a separate table; 2NF/3NF -> split into Patients, Doctors, Departments, Visits(Appointments) and Prescriptions linked by keys. The result is the HospitalDB schema.
+
+6. BCNF (bonus):
+Example: ClassRoom(Student, Course, Teacher) where each Teacher teaches only one Course. Teacher -> Course but Teacher is not a candidate key, so it violates BCNF. Split into (Teacher, Course) and (Student, Teacher).
+
+7. Denormalization:
+Acceptable for read-heavy reports or data warehouses, e.g. storing PatientName in a reporting table to avoid joins. Not acceptable in the main transactional tables where updates must be consistent.
+
+8. Common mistakes:
+   - Believing more tables is always better; stop at 3NF for most systems.
+   - Confusing partial dependency with transitive dependency.
+
+9. Interview questions to prepare:
+   - Explain 1NF, 2NF and 3NF with an example.
+   - What is a transitive dependency?
+   - When would you denormalize?
+
+END OF DAY 22 NOTES

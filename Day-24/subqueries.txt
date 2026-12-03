@@ -1,0 +1,52 @@
+DAY 24 - SUBQUERIES
+
+1. Key definitions:
+   - Subquery (inner query): A query nested inside another query, written in brackets.
+   - Outer query: The main query that uses the result of the subquery.
+   - Scalar subquery: A subquery that returns exactly one value.
+   - Multi-row subquery: A subquery that returns a list of values; used with IN, ANY, ALL.
+   - Correlated subquery: A subquery that refers to a column of the outer query, so it is evaluated once per outer row.
+   - Derived table: A subquery in the FROM clause that acts like a temporary table and needs an alias.
+   - EXISTS: True if the subquery returns at least one row.
+
+2. Scalar subquery:
+    SELECT FullName, Salary FROM Doctors
+    WHERE Salary > (SELECT AVG(Salary) FROM Doctors);
+
+3. IN and NOT IN:
+    SELECT FullName FROM Patients WHERE PatientID IN (SELECT PatientID FROM Appointments);
+Warning: NOT IN returns no rows if the subquery contains NULL. Prefer NOT EXISTS.
+
+4. EXISTS and NOT EXISTS:
+    SELECT p.FullName FROM Patients p
+    WHERE NOT EXISTS (SELECT 1 FROM Appointments a WHERE a.PatientID = p.PatientID);   -- never booked
+The SELECT list inside EXISTS does not matter; SELECT 1 is a convention.
+
+5. Correlated subquery:
+Doctors earning more than the average of their own department:
+    SELECT d.FullName, d.Salary FROM Doctors d
+    WHERE d.Salary > (SELECT AVG(d2.Salary) FROM Doctors d2 WHERE d2.DepartmentID = d.DepartmentID);
+
+6. Derived table:
+    SELECT x.DoctorID, x.Cnt
+    FROM (SELECT DoctorID, COUNT(*) AS Cnt FROM Appointments GROUP BY DoctorID) AS x
+    WHERE x.Cnt > 2;
+
+7. ANY and ALL:
+    WHERE Salary > ALL (SELECT Salary FROM Doctors WHERE DepartmentID = 3)   -- higher than every pediatrics doctor
+    WHERE Salary > ANY (SELECT Salary FROM Doctors WHERE DepartmentID = 3)   -- higher than at least one
+
+8. Subquery or JOIN?:
+Use a JOIN when you need columns from both tables. Use a subquery (especially EXISTS) when you only need to test existence or compare to an aggregate. SQL Server often produces the same plan for both.
+
+9. Common mistakes:
+   - A scalar subquery that returns more than one row (error).
+   - Using NOT IN with NULLs.
+   - Forgetting an alias on a derived table.
+
+10. Interview questions to prepare:
+   - What is a correlated subquery?
+   - IN vs EXISTS?
+   - Subquery vs JOIN?
+
+END OF DAY 24 NOTES

@@ -1,0 +1,54 @@
+DAY 17 - ESSENTIAL FUNCTIONS
+
+1. Key definitions:
+   - Function: A built-in routine that takes input values and returns a value.
+   - Scalar function: A function that returns one value per row, such as UPPER or DATEDIFF.
+   - CAST / CONVERT: Change a value from one data type to another.
+   - DATEDIFF: Returns the number of date-part boundaries between two dates.
+   - DATEADD: Adds a number of date parts (days, months...) to a date.
+   - Implicit conversion: A conversion SQL Server does automatically, which can hurt performance or give surprises.
+
+2. String functions:
+    SELECT CONCAT(FullName, ' (', City, ')') AS Label FROM Patients;
+    SELECT UPPER(City), LEN(FullName), LEFT(FullName, 3), SUBSTRING(FullName, 1, 4) FROM Patients;
+    SELECT REPLACE(Phone, '-', ''), CHARINDEX(' ', FullName) FROM Patients;
+SUBSTRING starts counting at 1. LEN ignores trailing spaces.
+
+3. Date functions:
+    DECLARE @ReferenceDate DATETIME2 = '2026-12-31';
+    SELECT @ReferenceDate AS ReferenceDate;
+    SELECT DATEDIFF(DAY, '2026-01-01', @ReferenceDate); -- deterministic days between
+    SELECT DATEADD(MONTH, 3, '2026-01-31');            -- 2026-04-30
+    SELECT YEAR(DOB), MONTH(DOB), DAY(DOB) FROM Patients;
+    SELECT FORMAT(AppointmentDate, 'dd-MMM-yyyy') FROM Appointments;
+
+4. Exact age:
+    DECLARE @ReferenceDate DATE = '2026-12-31';
+    SELECT FullName,
+           DATEDIFF(YEAR, DOB, @ReferenceDate)
+           - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, DOB, @ReferenceDate), DOB) > @ReferenceDate THEN 1 ELSE 0 END AS Age
+    FROM Patients;
+
+5. Numeric functions:
+    SELECT ROUND(123.4567, 2);     -- 123.4600
+    SELECT ROUND(AVG(Salary), -3) FROM Doctors;   -- nearest thousand
+    SELECT CEILING(4.1), FLOOR(4.9), ABS(-7);
+
+6. CAST and CONVERT:
+    SELECT CAST(Fee AS INT) FROM Appointments;
+    SELECT CONVERT(VARCHAR(10), AppointmentDate, 103) FROM Appointments;   -- dd/mm/yyyy
+CAST is standard SQL; CONVERT is SQL Server specific and supports date style codes.
+
+7. Good habit:
+Do not wrap a column in a function inside WHERE (WHERE YEAR(AppointmentDate) = 2026) on big tables: it can prevent index use. Prefer a range: AppointmentDate >= '2026-01-01' AND AppointmentDate < '2027-01-01' (Day 29).
+
+8. Common mistakes:
+   - Using LIMIT, NOW() or IFNULL (MySQL names) in SQL Server.
+   - Expecting DATEDIFF(YEAR, ...) to give exact age.
+   - Forgetting that SUBSTRING needs the length argument in SQL Server.
+
+9. Interview questions to prepare:
+   - Difference between CAST and CONVERT?
+   - How do you get the current date in SQL Server?
+
+END OF DAY 17 NOTES

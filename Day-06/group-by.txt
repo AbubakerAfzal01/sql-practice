@@ -1,0 +1,37 @@
+DAY 06 - GROUP BY
+
+1. Key definitions:
+   - GROUP BY: Splits rows into groups that share the same value(s) and lets aggregate functions run on each group.
+   - Group: A set of rows that have the same value in the grouping column(s).
+   - Grouping column: The column(s) listed in GROUP BY.
+   - Per-group aggregate: An aggregate calculated separately for every group, for example the number of doctors in each department.
+
+2. Idea:
+Whenever a question says 'for each' or 'per', think GROUP BY. For each department how many doctors? For each city how many patients?
+    SELECT DepartmentID, COUNT(*) AS DoctorCount FROM Doctors GROUP BY DepartmentID;
+
+3. The golden rule:
+Every column in SELECT must either be inside an aggregate function or appear in GROUP BY. This fails:
+    SELECT DepartmentID, FullName, COUNT(*) FROM Doctors GROUP BY DepartmentID;   -- FullName is not grouped
+
+4. Multiple grouping columns:
+    SELECT City, Gender, COUNT(*) AS Patients FROM Patients GROUP BY City, Gender;
+One group is created for every distinct City + Gender combination.
+
+5. Sorting groups:
+    SELECT City, COUNT(*) AS Patients FROM Patients GROUP BY City ORDER BY Patients DESC;
+
+6. WHERE vs GROUP BY:
+WHERE filters the rows first, then GROUP BY forms groups from what is left.
+    SELECT Status, SUM(Fee) FROM Appointments WHERE Fee > 1500 GROUP BY Status;
+
+7. Common mistakes:
+   - Selecting a column that is not in GROUP BY.
+   - Trying to GROUP BY an alias defined in SELECT (not allowed in SQL Server).
+   - Thinking GROUP BY sorts the result; it does not, use ORDER BY.
+
+8. Interview questions to prepare:
+   - Why does 'column is invalid in the select list because it is not contained in GROUP BY' appear?
+   - Does GROUP BY sort data?
+
+END OF DAY 06 NOTES

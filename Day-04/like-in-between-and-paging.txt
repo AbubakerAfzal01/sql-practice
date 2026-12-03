@@ -1,0 +1,51 @@
+DAY 04 - LIKE, IN, BETWEEN AND PAGING
+
+1. Key definitions:
+   - LIKE: Compares text against a pattern.
+   - Wildcard: A special character in a LIKE pattern. % means any number of characters, _ means exactly one character, [abc] means one of the listed characters.
+   - IN: True if a value matches any value in a list.
+   - BETWEEN: True if a value lies between two values, both ends included.
+   - IS NULL: Tests for a missing (unknown) value.
+   - Pagination: Showing results page by page, for example 10 rows per page.
+   - OFFSET ... FETCH: Skips a number of rows and then returns the next number of rows. Requires ORDER BY.
+
+2. LIKE and wildcards:
+    WHERE FullName LIKE 'A%'      -- starts with A
+    WHERE FullName LIKE '%a'      -- ends with a
+    WHERE FullName LIKE '%khan%'  -- contains khan
+    WHERE FullName LIKE '_li%'    -- second and third letters are 'li'
+    WHERE City LIKE '[LK]%'       -- starts with L or K
+NOT LIKE gives the opposite.
+
+3. IN:
+IN is a short form of many ORs.
+    WHERE DepartmentID IN (1, 3, 5)      -- same as DepartmentID = 1 OR = 3 OR = 5
+    WHERE City NOT IN ('Lahore','Multan')
+
+4. BETWEEN:
+BETWEEN includes both boundaries.
+    WHERE Fee BETWEEN 2000 AND 3000
+    WHERE AppointmentDate BETWEEN '2026-10-01' AND '2026-10-31'
+
+5. IS NULL:
+NULL means unknown. = NULL does not work.
+    WHERE Phone IS NULL
+    WHERE Phone IS NOT NULL
+
+6. Paging with OFFSET FETCH:
+    SELECT PatientID, FullName FROM Patients
+    ORDER BY PatientID
+    OFFSET 5 ROWS FETCH NEXT 5 ROWS ONLY;   -- page 2 when page size is 5
+Formula: OFFSET = (page_number - 1) * page_size.
+
+7. Common mistakes:
+   - Using = instead of LIKE when using % (WHERE Name = 'A%' only matches the exact text A%).
+   - Writing BETWEEN with the larger value first (it returns nothing).
+   - Using OFFSET without ORDER BY (syntax error).
+
+8. Interview questions to prepare:
+   - Difference between % and _ in LIKE?
+   - Is BETWEEN inclusive?
+   - How do you do pagination in SQL Server?
+
+END OF DAY 04 NOTES

@@ -1,0 +1,6 @@
+-- Day 31 work checklist:
+-- 1. Sketch the ERD before running the schema.
+-- 2. Review every primary key, foreign key, and relationship.
+-- 3. Run schema.sql twice against a disposable SQL Server database.
+-- 4. Confirm the 11 tables and foreign keys listed in Day-31/README.md.
+-- The canonical, complete script is schema.sql in this folder.

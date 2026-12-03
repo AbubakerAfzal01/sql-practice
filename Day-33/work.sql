@@ -1,0 +1,5 @@
+-- Day 33 work checklist:
+-- 1. Run Day-33/queries.sql after schema.sql and data.sql.
+-- 2. Explain the business purpose of each numbered query.
+-- 3. Capture actual execution plans and logical reads in SSMS.
+-- The canonical, complete query and reusable-object script is queries.sql.

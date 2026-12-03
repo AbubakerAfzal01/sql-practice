@@ -1,0 +1,35 @@
+DAY 12 - FULL OUTER JOIN
+
+1. Key definitions:
+   - FULL OUTER JOIN: Returns all rows from both tables. Matching rows are combined; unmatched rows get NULLs for the other side.
+   - Data reconciliation: Comparing two data sets to find records that exist in one but not in the other.
+   - Mismatch: A row that exists in only one of the two tables.
+
+2. FULL OUTER JOIN:
+    SELECT p.FullName, a.AppointmentID
+    FROM Patients p
+    FULL OUTER JOIN Appointments a ON p.PatientID = a.PatientID;
+You get matched pairs, patients without appointments, and appointments without patients (none here because of the foreign key).
+
+3. Only the mismatches:
+    SELECT dep.DepartmentName, d.FullName
+    FROM Departments dep
+    FULL OUTER JOIN Doctors d ON dep.DepartmentID = d.DepartmentID
+    WHERE dep.DepartmentID IS NULL OR d.DoctorID IS NULL;
+
+4. Summary of all joins:
+INNER: matches only.
+LEFT: all left + matches.
+RIGHT: all right + matches.
+FULL: all rows of both.
+CROSS: every combination (Day 13).
+
+5. Common mistakes:
+   - Expecting FULL JOIN to behave like UNION (it joins side by side, it does not stack rows).
+   - Forgetting that with a foreign key, orphan rows on the child side cannot exist.
+
+6. Interview questions to prepare:
+   - When would you use a FULL OUTER JOIN?
+   - Difference between FULL JOIN and UNION?
+
+END OF DAY 12 NOTES

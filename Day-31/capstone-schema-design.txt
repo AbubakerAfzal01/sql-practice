@@ -1,0 +1,21 @@
+DAY 31 - CAPSTONE - SCHEMA DESIGN
+
+1. Goals:
+   - Finalize the schema (8 or more tables) based on your Day 23 ERD
+   - Add every constraint: PK, FK, UNIQUE, CHECK, DEFAULT, NOT NULL
+   - Confirm the design is in 3NF
+
+2. Deliverables:
+   - Final ERD image (erd-final.png)
+   - schema.sql that creates the whole database from scratch
+   - A short note on each normalization decision
+
+3. Hints:
+   - Start from the HospitalDB schema plus Rooms, Admissions, Nurses and Medicines.
+   - Consider linking Prescriptions to Medicines and Billing to Appointments.
+   - Run schema.sql twice on an empty database to prove it is repeatable (use DROP TABLE IF EXISTS in reverse order).
+
+4. My notes and problems faced:
+
+
+END OF DAY 31 NOTES

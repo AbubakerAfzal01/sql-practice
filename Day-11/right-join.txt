@@ -1,0 +1,31 @@
+DAY 11 - RIGHT JOIN
+
+1. Key definitions:
+   - RIGHT JOIN (RIGHT OUTER JOIN): Returns all rows from the right table and the matching rows from the left table; unmatched left columns are NULL.
+   - Right table: The table written after the JOIN keyword.
+   - Equivalent rewrite: A RIGHT JOIN B is the same as B LEFT JOIN A.
+
+2. RIGHT JOIN:
+    SELECT d.FullName, dep.DepartmentName
+    FROM Doctors d
+    RIGHT JOIN Departments dep ON d.DepartmentID = dep.DepartmentID;
+Every department appears. Radiology has no doctors, so FullName is NULL.
+
+3. Same result with LEFT JOIN:
+    SELECT d.FullName, dep.DepartmentName
+    FROM Departments dep
+    LEFT JOIN Doctors d ON d.DepartmentID = dep.DepartmentID;
+Most developers prefer LEFT JOIN because reading left to right is easier.
+
+4. Counting with RIGHT JOIN:
+    SELECT dep.DepartmentName, COUNT(d.DoctorID) AS Doctors
+    FROM Doctors d RIGHT JOIN Departments dep ON d.DepartmentID = dep.DepartmentID
+    GROUP BY dep.DepartmentName;
+
+5. Common mistakes:
+   - Confusing RIGHT JOIN with LEFT JOIN when the tables are written in a different order.
+
+6. Interview questions to prepare:
+   - Is there any difference between LEFT JOIN and RIGHT JOIN other than table order?
+
+END OF DAY 11 NOTES

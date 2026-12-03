@@ -1,0 +1,42 @@
+DAY 05 - AGGREGATE FUNCTIONS
+
+1. Key definitions:
+   - Aggregate function: A function that takes many rows and returns one value.
+   - COUNT: Counts rows (COUNT(*)) or non-NULL values (COUNT(column)).
+   - SUM: Adds up numeric values.
+   - AVG: Returns the average of numeric values.
+   - MIN / MAX: Return the smallest and largest value.
+   - Scalar result: A single value, which is what an aggregate without GROUP BY returns.
+
+2. What an aggregate does:
+Instead of returning each row, an aggregate summarizes many rows into one.
+    SELECT COUNT(*) AS TotalPatients FROM Patients;
+    SELECT AVG(Salary) AS AvgSalary, MAX(Salary) AS MaxSalary FROM Doctors;
+
+3. The three kinds of COUNT:
+COUNT(*) counts all rows.
+COUNT(Phone) counts only rows where Phone is not NULL.
+COUNT(DISTINCT City) counts the different cities.
+    SELECT COUNT(*) AS AllPatients, COUNT(Phone) AS WithPhone, COUNT(DISTINCT City) AS Cities FROM Patients;
+
+4. NULL and aggregates:
+SUM, AVG, MIN, MAX and COUNT(column) ignore NULL values. Only COUNT(*) counts rows with NULLs.
+
+5. WHERE with aggregates:
+WHERE runs before aggregation, so only the filtered rows are summarized.
+    SELECT SUM(Fee) FROM Appointments WHERE Status = 'Completed';
+
+6. Integer division trap:
+AVG of an INT column returns an INT in SQL Server (the decimals are cut). Convert first:
+    SELECT AVG(CAST(DurationDays AS DECIMAL(10,2))) FROM Prescriptions;
+
+7. Common mistakes:
+   - Mixing a normal column and an aggregate in SELECT without GROUP BY.
+   - Using WHERE to filter on an aggregate (WHERE SUM(Fee) > 100 is invalid; use HAVING on Day 7).
+   - Forgetting that AVG(int) drops decimals.
+
+8. Interview questions to prepare:
+   - Difference between COUNT(*) and COUNT(column)?
+   - Do aggregate functions ignore NULL?
+
+END OF DAY 05 NOTES

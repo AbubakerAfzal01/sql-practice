@@ -1,0 +1,70 @@
+DAY 01 - SETUP AND SELECT BASICS
+
+1. Key definitions:
+   - Data: Raw facts such as a name, a number or a date.
+   - Database: An organized collection of related data stored electronically so it can be easily accessed, managed and updated.
+   - DBMS: Database Management System. Software that creates, stores, secures and retrieves data in a database.
+   - RDBMS: Relational DBMS. A DBMS that stores data in related tables connected through keys. Examples: SQL Server, MySQL, PostgreSQL, Oracle.
+   - Table: A structure that stores data about one kind of thing (for example Patients) in rows and columns.
+   - Row (Record / Tuple): One complete entry in a table, for example one patient.
+   - Column (Field / Attribute): One property stored for every row, for example City.
+   - SQL: Structured Query Language. The standard language used to communicate with relational databases.
+   - T-SQL: Transact-SQL. Microsoft's extension of SQL used in SQL Server. It adds variables, TRY...CATCH, TOP, procedures and more.
+   - Query: A request written in SQL to read or change data.
+   - Primary Key (PK): A column (or set of columns) that uniquely identifies every row. It cannot be NULL and a table can have only one.
+   - Foreign Key (FK): A column that refers to a primary or unique key in another table. It creates the relationship between two tables.
+   - Unique Key: A column or column combination whose values must be unique. A table can have many unique constraints; NULL behavior depends on the columns and constraint.
+   - Candidate Key: Any column or combination of columns that could serve as the primary key. One candidate key is chosen as the PK.
+   - SSMS: SQL Server Management Studio. The graphical tool used to connect to SQL Server and run queries.
+
+2. What a database is and why we need it:
+A database stores data in an organized way so that it can be searched, updated and protected. Storing hospital data in a text file or Excel sheet becomes slow, error-prone and hard to share once there are thousands of records. A database solves this with structure, rules (constraints), security, and fast searching.
+
+3. DBMS vs RDBMS:
+DBMS is the broad category of software that manages stored data. An RDBMS is a DBMS that organizes data relationally and supports table relationships. SQL Server is an RDBMS. This distinction is simplified in many textbooks; Microsoft Access is also relational, so it is not an example of a non-relational DBMS.
+In short: every RDBMS is a DBMS, but not every DBMS is relational.
+
+4. Tables, rows and columns:
+In HospitalDB the table Patients has columns PatientID, FullName, Gender, DOB, City, Phone. Each patient is one row. Every column has a data type (INT, VARCHAR, DATE...) which controls what can be stored.
+
+5. Keys with Hospital examples:
+Primary key: Patients.PatientID uniquely identifies a patient.
+Foreign key: Appointments.PatientID points to Patients.PatientID, so an appointment always belongs to a real patient.
+Unique key: Departments.DepartmentName must not repeat.
+Candidate keys: in a table with PatientID and CNIC, both could identify a patient; we choose PatientID as the primary key.
+
+6. Categories of SQL commands:
+DDL (Data Definition Language): CREATE, ALTER, DROP, TRUNCATE - they define or change structure.
+DML (Data Manipulation Language): INSERT, UPDATE, DELETE - they change the data.
+DQL (Data Query Language): SELECT - reads data.
+DCL (Data Control Language): GRANT, REVOKE - control permissions.
+TCL (Transaction Control Language): BEGIN TRAN, COMMIT, ROLLBACK, SAVE TRANSACTION - control transactions.
+
+7. Setup steps:
+1. Install SQL Server (Developer or Express edition).
+2. Install SSMS and connect to your instance (for local use: server name . or localhost, Windows Authentication).
+3. Open Hospital-Database/01_schema.sql in SSMS and press Execute (F5).
+4. Open 02_sample_data.sql and execute it.
+5. In the Object Explorer, refresh Databases and expand HospitalDB > Tables to confirm 6 tables exist.
+
+8. SELECT and aliases:
+SELECT chooses which columns to show, FROM chooses the table.
+    SELECT * FROM Patients;                       -- all columns
+    SELECT FullName, City FROM Patients;          -- only two columns
+    SELECT FullName AS PatientName FROM Patients; -- alias
+Avoid SELECT * in real projects: it reads unnecessary columns and breaks when the table changes. An alias only renames the column in the output; it does not change the table.
+
+9. T-SQL basics:
+SQL keywords are not case-sensitive (select = SELECT). Comments: -- for one line, /* ... */ for many lines. GO is not SQL; it is a batch separator understood by SSMS. A semicolon ends a statement; it is optional in most places but recommended.
+
+10. Common mistakes:
+   - Forgetting USE HospitalDB; so the query runs in the master database and says Invalid object name.
+   - Putting a comma after the last column in the SELECT list.
+   - Using double quotes for text. In SQL Server text uses single quotes: 'Lahore'.
+
+11. Interview questions to prepare:
+   - What is the difference between DBMS and RDBMS?
+   - What is the difference between a primary key and a unique key?
+   - What are DDL, DML, DQL, DCL and TCL?
+
+END OF DAY 01 NOTES

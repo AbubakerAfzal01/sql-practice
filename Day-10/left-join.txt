@@ -1,0 +1,41 @@
+DAY 10 - LEFT JOIN
+
+1. Key definitions:
+   - LEFT JOIN (LEFT OUTER JOIN): Returns all rows from the left table and the matching rows from the right table. Where there is no match, the right-side columns are NULL.
+   - Left table: The table written before the JOIN keyword.
+   - Anti-join pattern: LEFT JOIN plus WHERE right.key IS NULL to find rows with no match.
+   - Outer join: A join that can keep unmatched rows (LEFT, RIGHT and FULL).
+
+2. LEFT JOIN:
+    SELECT p.FullName, a.AppointmentID
+    FROM Patients p
+    LEFT JOIN Appointments a ON p.PatientID = a.PatientID;
+Patients without appointments still appear with AppointmentID = NULL.
+
+3. Finding missing matches:
+    SELECT p.FullName
+    FROM Patients p
+    LEFT JOIN Appointments a ON p.PatientID = a.PatientID
+    WHERE a.AppointmentID IS NULL;      -- patients who never booked
+
+4. Counting correctly:
+To count appointments per patient including zero, count a column of the right table:
+    SELECT p.FullName, COUNT(a.AppointmentID) AS Appointments
+    FROM Patients p LEFT JOIN Appointments a ON p.PatientID = a.PatientID
+    GROUP BY p.PatientID, p.FullName;
+COUNT(*) would count the NULL row as 1, which is wrong.
+
+5. Condition placement:
+A filter on the right table in WHERE turns the LEFT JOIN into an INNER JOIN. Put it in ON to keep unmatched left rows:
+    LEFT JOIN Appointments a ON p.PatientID = a.PatientID AND a.Status = 'Completed'
+
+6. Common mistakes:
+   - Putting the right table's filter in WHERE and losing the unmatched rows.
+   - Using COUNT(*) after a LEFT JOIN and getting 1 instead of 0.
+   - Mixing up which table is left and which is right.
+
+7. Interview questions to prepare:
+   - Difference between INNER JOIN and LEFT JOIN?
+   - How do you find records in one table that have no match in another?
+
+END OF DAY 10 NOTES

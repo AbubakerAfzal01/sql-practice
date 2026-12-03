@@ -1,0 +1,58 @@
+DAY 27 - VIEWS AND STORED PROCEDURES
+
+1. Key definitions:
+   - View: A saved SELECT query that behaves like a virtual table. It stores the query, not the data.
+   - Stored procedure: A saved set of T-SQL statements that can take parameters, contain logic and be executed by name.
+   - Parameter: A value passed to a procedure when it is called, written with @ (for example @DoctorID).
+   - Variable: A named storage for a value in T-SQL: DECLARE @x INT = 5;
+   - User-defined function: A saved routine that returns a value or a table and can be used inside queries.
+   - SET NOCOUNT ON: Stops SQL Server from sending 'rows affected' messages; good practice in procedures.
+   - Encapsulation: Hiding complex logic behind a simple name, so users call a view or procedure instead of raw tables.
+
+2. Views:
+    CREATE OR ALTER VIEW vw_AppointmentDetails AS
+    SELECT a.AppointmentID, p.FullName AS Patient, d.FullName AS Doctor, a.AppointmentDate, a.Status, a.Fee
+    FROM Appointments a JOIN Patients p ON a.PatientID = p.PatientID JOIN Doctors d ON a.DoctorID = d.DoctorID;
+    GO
+    SELECT * FROM vw_AppointmentDetails WHERE Status = 'Completed';
+CREATE VIEW must be the first statement in a batch, so put GO before it. Benefits: simpler queries, security (show only some columns), consistent logic.
+
+3. Stored procedures:
+    CREATE OR ALTER PROCEDURE usp_GetDoctorAppointments @DoctorID INT AS
+    BEGIN
+        SET NOCOUNT ON;
+        SELECT * FROM vw_AppointmentDetails v
+        WHERE v.AppointmentID IN (SELECT AppointmentID FROM Appointments WHERE DoctorID = @DoctorID);
+    END;
+    GO
+    EXEC usp_GetDoctorAppointments @DoctorID = 1;
+
+4. Procedure that changes data:
+    CREATE OR ALTER PROCEDURE usp_BookAppointment @PatientID INT, @DoctorID INT, @Date DATE, @Fee DECIMAL(8,2) AS
+    BEGIN
+        SET NOCOUNT ON;
+        INSERT INTO Appointments (PatientID, DoctorID, AppointmentDate, Fee) VALUES (@PatientID, @DoctorID, @Date, @Fee);
+        SELECT SCOPE_IDENTITY() AS NewAppointmentID;
+    END;
+
+5. Variables and IF:
+    DECLARE @Total DECIMAL(10,2);
+    SELECT @Total = SUM(Fee) FROM Appointments WHERE Status = 'Completed';
+    IF @Total > 50000 PRINT 'High revenue'; ELSE PRINT 'Normal revenue';
+
+6. View vs procedure vs function:
+View: returns rows, no parameters, used like a table.
+Stored procedure: can take parameters, run many statements, change data, return result sets; called with EXEC.
+Function: returns a value or a table and can be used inside SELECT or WHERE.
+
+7. Common mistakes:
+   - Putting CREATE VIEW in the middle of a batch without GO.
+   - Using SELECT * inside a view (it does not update when the table changes).
+   - Forgetting SET NOCOUNT ON in procedures.
+
+8. Interview questions to prepare:
+   - Difference between a view and a stored procedure?
+   - Why use stored procedures?
+   - Can a view be updated?
+
+END OF DAY 27 NOTES

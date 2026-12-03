@@ -1,0 +1,44 @@
+DAY 20 - INTEGRITY EXERCISES
+
+1. Key definitions:
+   - Referential integrity: The rule that every foreign key value must match an existing primary key value in the parent table.
+   - Parent table / Child table: The parent holds the primary key (Patients); the child holds the foreign key (Appointments).
+   - ON DELETE CASCADE: When a parent row is deleted, its child rows are deleted automatically.
+   - ON DELETE SET NULL: When a parent row is deleted, the child's foreign key becomes NULL.
+   - NO ACTION: The default: deleting a parent that still has children is blocked with an error.
+   - Orphan row: A child row whose parent no longer exists; foreign keys prevent it.
+
+2. Break the rules deliberately:
+Run each statement and read the error message:
+    INSERT INTO Appointments (PatientID, DoctorID, AppointmentDate, Fee) VALUES (999, 1, '2026-12-20', 2000);   -- FK violation (error 547)
+    INSERT INTO Patients (FullName, Gender, DOB, City) VALUES ('Test', 'X', '2000-01-01', 'Lahore');             -- CHECK violation
+    INSERT INTO Departments (DepartmentName) VALUES ('Cardiology');                                             -- UNIQUE violation
+    INSERT INTO Patients (FullName, Gender, DOB, City) VALUES (NULL, 'M', '2000-01-01', 'Lahore');             -- NOT NULL violation
+
+3. Cascade in action:
+Prescriptions was created with ON DELETE CASCADE on AppointmentID:
+    BEGIN TRAN;
+    DELETE FROM Appointments WHERE AppointmentID = 1;
+    SELECT * FROM Prescriptions WHERE AppointmentID = 1;   -- empty: deleted automatically
+    ROLLBACK;
+
+4. Blocked delete:
+    DELETE FROM Doctors WHERE DoctorID = 1;   -- fails if the doctor has appointments or supervisees (NO ACTION)
+
+5. Adding and dropping constraints:
+    ALTER TABLE Appointments ADD CONSTRAINT CK_Appointments_Fee CHECK (Fee >= 0);
+    ALTER TABLE Appointments DROP CONSTRAINT CK_Appointments_Fee;
+Existing rows are checked when adding a constraint; WITH NOCHECK skips that check (not recommended).
+
+6. Choosing the FK action:
+CASCADE for true dependants (prescriptions of an appointment). NO ACTION for important history (do not delete a doctor who has appointments). SET NULL when the child can exist without the parent.
+
+7. Common mistakes:
+   - Using CASCADE everywhere; one delete can silently remove a lot of data.
+   - Disabling constraints to 'make it work' instead of fixing the data.
+
+8. Interview questions to prepare:
+   - What is referential integrity?
+   - What does ON DELETE CASCADE do and when is it dangerous?
+
+END OF DAY 20 NOTES

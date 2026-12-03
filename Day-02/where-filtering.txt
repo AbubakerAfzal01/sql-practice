@@ -1,0 +1,45 @@
+DAY 02 - WHERE FILTERING
+
+1. Key definitions:
+   - WHERE clause: Filters rows. Only the rows for which the condition is true are returned.
+   - Predicate: A condition that evaluates to TRUE, FALSE or UNKNOWN, such as Salary > 200000.
+   - Comparison operator: Compares two values: =, <> (or !=), >, <, >=, <=.
+   - Logical operator: Combines conditions: AND (both true), OR (at least one true), NOT (reverses the result).
+   - Operator precedence: The order in which conditions are evaluated. NOT is first, then AND, then OR. Brackets override it.
+   - Literal: A fixed value written in the query, such as 'Lahore', 25000 or '2026-01-31'.
+
+2. What WHERE does:
+FROM picks the table, WHERE removes the rows you do not need, and then SELECT picks the columns. Without WHERE you get every row.
+    SELECT * FROM Patients WHERE City = 'Bahawalpur';
+
+3. Writing values:
+Text and dates go inside single quotes. Numbers do not. Use the unambiguous date format 'YYYY-MM-DD'. Whether text comparisons are case-sensitive depends on the database/column collation; many SQL Server installations use case-insensitive collations.
+
+4. Comparison operators:
+    WHERE Salary > 200000
+    WHERE Gender <> 'F'
+    WHERE HireDate >= '2018-01-01'
+Note: = NULL never works; NULL needs IS NULL (Day 15).
+
+5. AND, OR, NOT:
+AND needs both conditions true, OR needs at least one.
+    SELECT * FROM Doctors WHERE Salary > 200000 AND DepartmentID = 1;
+    SELECT * FROM Patients WHERE City = 'Lahore' OR City = 'Karachi';
+
+6. Precedence and brackets:
+AND is evaluated before OR. This query:
+    WHERE City = 'Lahore' OR City = 'Karachi' AND Gender = 'F'
+means: Lahore (all genders) OR (Karachi AND female). If you want female patients from either city, write:
+    WHERE (City = 'Lahore' OR City = 'Karachi') AND Gender = 'F'
+When in doubt, add brackets.
+
+7. Common mistakes:
+   - Using double quotes or forgetting quotes around text values.
+   - Mixing AND and OR without brackets and getting unexpected rows.
+   - Writing WHERE Phone = NULL instead of IS NULL.
+
+8. Interview questions to prepare:
+   - What is the order of evaluation of NOT, AND and OR?
+   - Can you use an alias from SELECT inside WHERE? (No - WHERE runs before SELECT.)
+
+END OF DAY 02 NOTES

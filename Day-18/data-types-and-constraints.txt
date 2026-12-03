@@ -1,0 +1,59 @@
+DAY 18 - DATA TYPES AND CONSTRAINTS
+
+1. Key definitions:
+   - Data type: Defines what kind of value a column can hold and how much space it uses.
+   - Constraint: A rule on a column or table that the database enforces automatically to keep data valid.
+   - NOT NULL: The column must always have a value.
+   - UNIQUE: All values in the column must be different.
+   - CHECK: Only values that satisfy a condition are allowed, for example Salary > 0.
+   - DEFAULT: A value used automatically when none is supplied during INSERT.
+   - IDENTITY: A column whose value is generated automatically, e.g. IDENTITY(1,1) starts at 1 and increases by 1.
+   - DDL: Data Definition Language: CREATE, ALTER, DROP, TRUNCATE.
+   - Data integrity: The accuracy and consistency of data. Constraints are the main tool to protect it.
+
+2. Common data types:
+Whole numbers: TINYINT, SMALLINT, INT, BIGINT.
+Decimals: DECIMAL(p,s) / NUMERIC for exact values like money; FLOAT/REAL are approximate and should not store money.
+Text: CHAR(n) fixed length, VARCHAR(n) variable length, NVARCHAR(n) supports Unicode (Urdu, Arabic...). VARCHAR(MAX) for very long text.
+Date/time: DATE, TIME, DATETIME2, DATETIMEOFFSET.
+Other: BIT (0/1 for yes/no), UNIQUEIDENTIFIER.
+Rule: use the smallest suitable type. Phone numbers are VARCHAR, not INT, because they can start with 0 and contain + or -.
+
+3. Constraints with examples:
+    CREATE TABLE Rooms (
+        RoomID      INT IDENTITY(1,1) PRIMARY KEY,
+        RoomNo      VARCHAR(10) NOT NULL UNIQUE,
+        Capacity    INT CHECK (Capacity > 0),
+        IsAvailable BIT NOT NULL DEFAULT 1
+    );
+
+4. Primary key vs unique:
+PRIMARY KEY: one per table, no NULL, and SQL Server creates a clustered index by default unless another clustered index or an explicit NONCLUSTERED choice changes that.
+UNIQUE: many per table; a nullable single-column unique key allows one NULL. SQL Server creates a nonclustered unique index by default unless otherwise specified.
+
+5. Foreign key:
+    DepartmentID INT NOT NULL REFERENCES Departments(DepartmentID)
+The value must exist in Departments, or the insert fails. It is the rule that keeps relationships valid.
+
+6. ALTER and DROP:
+    ALTER TABLE Rooms ADD Floor INT NULL;
+    ALTER TABLE Rooms ALTER COLUMN RoomNo VARCHAR(20) NOT NULL;
+    ALTER TABLE Rooms DROP COLUMN Floor;
+    DROP TABLE IF EXISTS Rooms;
+
+7. Naming constraints:
+Give constraints names so error messages and later changes are clear:
+    CONSTRAINT CK_Rooms_Capacity CHECK (Capacity > 0)
+
+8. Common mistakes:
+   - Using FLOAT for money.
+   - Using INT for phone numbers.
+   - Using VARCHAR(255) for everything instead of a sensible size.
+   - Not naming constraints.
+
+9. Interview questions to prepare:
+   - Difference between CHAR and VARCHAR? VARCHAR and NVARCHAR?
+   - What are the types of constraints?
+   - Primary key vs unique key?
+
+END OF DAY 18 NOTES

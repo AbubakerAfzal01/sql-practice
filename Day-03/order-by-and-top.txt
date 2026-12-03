@@ -1,0 +1,48 @@
+DAY 03 - ORDER BY AND TOP
+
+1. Key definitions:
+   - ORDER BY: Sorts the result set by one or more columns. It is the last clause that runs.
+   - ASC / DESC: Ascending (small to large, A to Z; the default) and descending order.
+   - TOP (n): SQL Server's way to return only the first n rows of a result.
+   - TOP PERCENT: Returns the first n percent of rows.
+   - WITH TIES: Used with TOP and ORDER BY. Also returns extra rows that tie with the last row.
+   - Result set: The rows and columns returned by a query.
+
+2. ORDER BY:
+Without ORDER BY the order of rows is not guaranteed, even if it looks sorted. 
+    SELECT FullName, DOB FROM Patients ORDER BY DOB;          -- oldest first
+    SELECT FullName, DOB FROM Patients ORDER BY DOB DESC;     -- youngest first
+
+3. Sorting by multiple columns:
+SQL sorts by the first column; rows with the same value are then sorted by the second.
+    SELECT FullName, City FROM Patients ORDER BY City ASC, FullName DESC;
+
+4. TOP:
+TOP is SQL Server's equivalent of LIMIT in MySQL.
+    SELECT TOP (3) FullName, Salary FROM Doctors ORDER BY Salary DESC;   -- 3 highest paid
+Always combine TOP with ORDER BY; otherwise you get 'any' 3 rows.
+
+5. TOP PERCENT and WITH TIES:
+    SELECT TOP (10) PERCENT * FROM Appointments ORDER BY Fee DESC;
+    SELECT TOP (2) WITH TIES FullName, Salary FROM Doctors ORDER BY Salary DESC;
+WITH TIES may return more than n rows if rows tie at the cutoff.
+The supplied doctor salaries are all different, so this sample returns 2 rows. To observe ties without editing HospitalDB:
+    SELECT TOP (1) WITH TIES Name, Score
+    FROM (VALUES ('A',100),('B',100),('C',90)) AS Scores(Name, Score)
+    ORDER BY Score DESC;
+This returns 2 rows because both top rows tie at the cutoff.
+
+6. Aliases in ORDER BY:
+ORDER BY runs after SELECT, so you can sort by an alias:
+    SELECT FullName, Salary * 12 AS YearlySalary FROM Doctors ORDER BY YearlySalary DESC;
+
+7. Common mistakes:
+   - Using TOP without ORDER BY and assuming the rows are the highest/lowest.
+   - Writing LIMIT 5 (this does not exist in SQL Server).
+   - Forgetting that ORDER BY sorts ascending unless DESC is written.
+
+8. Interview questions to prepare:
+   - How do you get the top 3 highest paid doctors in SQL Server?
+   - What does WITH TIES do?
+
+END OF DAY 03 NOTES

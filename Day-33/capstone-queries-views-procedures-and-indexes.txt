@@ -1,0 +1,23 @@
+DAY 33 - CAPSTONE - QUERIES, VIEWS, PROCEDURES AND INDEXES
+
+1. Goals:
+   - Write 15-20 queries across joins, GROUP BY/HAVING, subqueries, CTEs, window functions and CASE
+   - Create at least 2 views and 2 stored procedures
+   - Create at least 2 indexes and show before/after execution plans
+
+2. Deliverables:
+   - queries.sql with a comment above each query explaining the business question
+   - Screenshots of before/after execution plans
+
+3. Hints:
+   - Revenue per month and per department.
+   - Top 3 busiest doctors per department.
+   - Patients with unpaid bills above a limit.
+   - Average days between visits per patient (LAG).
+   - Most prescribed medicines per specialization.
+   - Occupancy of rooms (Admissions).
+
+4. My notes and problems faced:
+
+
+END OF DAY 33 NOTES

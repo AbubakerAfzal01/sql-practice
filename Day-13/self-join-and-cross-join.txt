@@ -1,0 +1,40 @@
+DAY 13 - SELF JOIN AND CROSS JOIN
+
+1. Key definitions:
+   - SELF JOIN: A join of a table with itself, using two different aliases.
+   - Hierarchy: Rows related to other rows of the same table, such as employee and manager.
+   - CROSS JOIN: Returns every combination of rows from two tables (Cartesian product): rows in A multiplied by rows in B.
+   - Cartesian product: The set of all possible pairs from two sets.
+   - Table value constructor: The (VALUES (...),(...)) AS t(col) syntax that creates a small temporary table inside a query.
+
+2. SELF JOIN:
+Doctors has SupervisorID which points to another DoctorID in the same table.
+    SELECT d.FullName AS Doctor, s.FullName AS Supervisor
+    FROM Doctors d
+    LEFT JOIN Doctors s ON d.SupervisorID = s.DoctorID;
+LEFT JOIN is used so doctors without a supervisor still appear.
+
+3. Pairs in the same department:
+    SELECT a.FullName AS DoctorA, b.FullName AS DoctorB
+    FROM Doctors a JOIN Doctors b
+      ON a.DepartmentID = b.DepartmentID AND a.DoctorID < b.DoctorID;
+The condition a.DoctorID < b.DoctorID prevents (A,A) and duplicate (A,B)/(B,A) pairs.
+
+4. CROSS JOIN:
+    SELECT dep.DepartmentName, st.Status
+    FROM Departments dep
+    CROSS JOIN (VALUES ('Scheduled'),('Completed'),('Cancelled')) AS st(Status);
+6 departments x 3 statuses = 18 rows. Useful for building report grids; dangerous on big tables.
+
+5. Warning:
+Forgetting the ON clause in a normal join can accidentally behave like a CROSS JOIN and produce millions of rows.
+
+6. Common mistakes:
+   - Using the same alias for both copies of the table.
+   - Forgetting LEFT JOIN in a hierarchy and losing the top-level rows.
+
+7. Interview questions to prepare:
+   - What is a self join? Give an example.
+   - What is a Cartesian product?
+
+END OF DAY 13 NOTES

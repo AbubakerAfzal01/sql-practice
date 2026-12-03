@@ -1,0 +1,5 @@
+-- Day 32 work checklist:
+-- 1. Read the deterministic seed-generation logic in data.sql.
+-- 2. Run it only after resetting with Day-31/schema.sql.
+-- 3. Check expected counts in Day-32/README.md and inspect the orphan check.
+-- The canonical, complete data-loading script is data.sql in this folder.
