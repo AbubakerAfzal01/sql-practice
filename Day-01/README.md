@@ -98,5 +98,10 @@ A database is organized data; an RDBMS connects tables through keys; and `SELECT
 <br>
 ⇒ [View Solutions](https://github.com/AbubakerAfzal01/sql-practice/blob/main/Day-01/solutions.sql)
 
-**Previous:** None · **Current:** [Day 01](https://github.com/AbubakerAfzal01/sql-practice/edit/main/Day-01/) · **Next:** [Day 02](https://github.com/AbubakerAfzal01/sql-practice/tree/main/Day-02)
-
+**⬅️ Previous:** None  
+<br>
+**Current:** [Day 01](https://github.com/AbubakerAfzal01/sql-practice/edit/main/Day-01/) 
+<br>
+**Next:** [Day 02➡️](https://github.com/AbubakerAfzal01/sql-practice/tree/main/Day-02)
+<br>
+⇒ [🏠](https://github.com/AbubakerAfzal01/sql-practice)
