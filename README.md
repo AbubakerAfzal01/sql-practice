@@ -5,7 +5,7 @@ A 30-day hands-on SQL course plus a 4-day Hospital Database capstone, using Micr
 Days 1-30 have a README with definitions, a detailed notes file, a practice file and model solutions. The four-day capstone has runnable starter deliverables. The lessons use HospitalDB.
 
 **Status: Completed - 34/34 days**
-
+ 
 ## Course Structure
 
 | Phase | Days | Focus |
