@@ -1,35 +1,93 @@
-# Day 11 - RIGHT JOIN
+# 🔄 Day 11 — RIGHT JOIN
 
-## What You Will Learn
-- Keeping all rows of the right table
-- Why RIGHT JOIN is rarely used
-- Rewriting a RIGHT JOIN as a LEFT JOIN
+<sub>PHASE 02 · SQL SERVER JOINS · DAY 11 OF 34</sub>
 
-## Key Definitions
-- **RIGHT JOIN (RIGHT OUTER JOIN):** Returns all rows from the right table and the matching rows from the left table; unmatched left columns are NULL.
-- **Right table:** The table written after the JOIN keyword.
-- **Equivalent rewrite:** A RIGHT JOIN B is the same as B LEFT JOIN A.
+## 📚 What You Will Learn
 
-## Syntax / Commands Practiced
+- Keeping all rows from the right table using `RIGHT JOIN`.
+- Understanding what happens when no matching records exist.
+- Why `RIGHT JOIN` is rarely used in practice.
+- Rewriting a `RIGHT JOIN` query as an equivalent `LEFT JOIN`.
+
+## 📖 Key Definitions
+
+| Term | Definition |
+|---|---|
+| **RIGHT JOIN (RIGHT OUTER JOIN)** | Returns all rows from the right table and matching rows from the left table. Unmatched left-side columns contain `NULL`. |
+| **Right Table** | The table written after the `RIGHT JOIN` keyword. |
+| **Unmatched Row** | A row without a corresponding match in the other table. |
+| **Equivalent Rewrite** | A `RIGHT JOIN` can be rewritten as a `LEFT JOIN` by swapping the table order. |
+
+## ⚙️ SQL Joins and Commands
+
+| Join / Clause | Purpose | Example |
+|---|---|---|
+| `RIGHT JOIN` | Keeps all rows from the right table. | `A RIGHT JOIN B ON A.ID = B.ID` |
+| `RIGHT OUTER JOIN` | Same as `RIGHT JOIN`. | `A RIGHT OUTER JOIN B ON A.ID = B.ID` |
+| `LEFT JOIN` | Keeps all rows from the left table. | `B LEFT JOIN A ON A.ID = B.ID` |
+| `IS NULL` | Identifies unmatched rows. | `WHERE A.ID IS NULL` |
+| `NOT EXISTS` | Finds rows without matching records. | `WHERE NOT EXISTS (...)` |
+
+## 💻 Syntax / Commands Practiced
 
 ```sql
-SELECT ... FROM A RIGHT JOIN B ON A.k = B.k;
+-- Basic RIGHT JOIN
+SELECT *
+FROM A
+RIGHT JOIN B
+    ON A.ID = B.ID;
+
+-- Equivalent LEFT JOIN
+SELECT *
+FROM B
+LEFT JOIN A
+    ON A.ID = B.ID;
+
+-- Find unmatched rows from the left table
+SELECT *
+FROM A
+RIGHT JOIN B
+    ON A.ID = B.ID
+WHERE A.ID IS NULL;
 ```
 
-## Practice Tasks
-1. Show every department even if it has no doctor.
-2. Rewrite the previous query as a LEFT JOIN.
-3. Count doctors per department including zero counts.
-4. Which departments have no doctor?
-5. Rewrite Task 4 with NOT EXISTS instead of an outer join.
+## 📝 Practice Tasks
 
-Write your answers in `practice.sql`. Check them with `solutions.sql` only after you have tried.
+Complete the following exercises in `practice.sql`.
 
-## Files in This Folder
-- `README.md` - summary and key definitions
-- `right-join.txt` - detailed notes with explanations and examples
-- `practice.sql` - the tasks, ready for your answers
-- `solutions.sql` - model answers
+| # | Task |
+|:-:|---|
+| 01 | Show every department, even if it has no doctor, using `RIGHT JOIN`. |
+| 02 | Rewrite the previous query using `LEFT JOIN`. |
+| 03 | Count doctors per department, including departments with zero doctors. |
+| 04 | Find departments that do not have any doctors. |
+| 05 | Rewrite Task 4 using `NOT EXISTS` instead of an outer join. |
 
-## Key Takeaway
-RIGHT JOIN is LEFT JOIN with the tables swapped; learn to read it, but prefer writing LEFT JOIN.
+**Practice Rule:** Write your own answers first. Check them with `solutions.sql` only after you have tried.
+
+## 📁 Files in This Folder
+
+| File | Description |
+|---|---|
+| `README.md` | Summary and key definitions. |
+| `right-join.txt` | Detailed notes with explanations and examples. |
+| `practice.sql` | Practice tasks, ready for your answers. |
+| `solutions.sql` | Model answers for checking your work. |
+
+## 💡 Key Takeaway
+
+`RIGHT JOIN` keeps all records from the right table, even when no matching record exists in the left table. Remember that `RIGHT JOIN` is equivalent to `LEFT JOIN` with the table order reversed. In practice, prefer `LEFT JOIN` because it is generally easier to read and maintain.
+
+---
+
+[**📝 Practical Questions DAY-11**](https://github.com/AbubakerAfzal01/sql-practice/blob/main/Day-11/practice.sql)　 [**💡 View Solutions DAY-11**](https://github.com/AbubakerAfzal01/sql-practice/blob/main/Day-11/solutions.sql)
+
+`◀` [Day 10](https://github.com/AbubakerAfzal01/sql-practice/tree/main/Day-10) ── **● Day 11** ── [Day 12](https://github.com/AbubakerAfzal01/sql-practice/tree/main/Day-12) `▶`
+
+<p align="center">
+  <a href="https://github.com/AbubakerAfzal01/sql-practice">🎓 Course Home</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/AbubakerAfzal01/">🏠 GitHub Profile</a>
+</p>
